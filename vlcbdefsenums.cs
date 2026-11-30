@@ -53,11 +53,11 @@ namespace Merg.Vlcb
 		/// </summary>
 		CanidCancmd = 0x72,
 		/// <summary>
-		/// (122) Default CANID used by Traintastic. 
+		/// (122) Default CANID used by Traintastic. Can be changed in settings.
 		/// </summary>
 		CanidTraintastic = 0x7A,
 		/// <summary>
-		/// (123) Default CANID used by MMC. 
+		/// (123) Default CANID used by MMC. Can be changed in settings.
 		/// </summary>
 		CanidMmc = 0x7B,
 		/// <summary>
@@ -594,17 +594,13 @@ namespace Merg.Vlcb
 		/// </summary>
 		CancduU = 88,
 		/// <summary>
-		/// Logic module using boolean logic gates (Duncan Greenwood)
+		/// Extended logic module using and/or gates (Duncan Greenwood)
 		/// </summary>
 		Cangatex = 89,
 		/// <summary>
-		/// Extended version of CANGATEX (Duncan Greenwood)
+		/// Extended logic module using and/or gates with more gates/memory (Duncan Greenwood)
 		/// </summary>
 		Cangatexl = 90,
-		/// <summary>
-		/// VLCB modules use the same manufacturer IDs as CBUS modules.
-		/// </summary>
-		Vlcb = 0xFC,
 		/// <summary>
 		/// Software nodes
 		/// </summary>
