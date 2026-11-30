@@ -120,10 +120,8 @@ extern "C" {
 #define MTYP_CANSMARTTD	86	// Smart train detector (Michael Smith)
 #define MTYP_CANARGB	87	// Addressable LEDs (Ian Hogg)
 #define MTYP_CANCDU_U	88	// CANCDU (universal) 
-#define MTYP_CANGATEX	89	// Logic module using boolean logic gates (Duncan Greenwood)
-#define MTYP_CANGATEXL	90	// Extended version of CANGATEX (Duncan Greenwood)
-#define MTYP_VLCB	0xFC	// VLCB modules use the same manufacturer IDs as CBUS modules.
-// 
+#define MTYP_CANGATEX	89	// Extended logic module using and/or gates (Duncan Greenwood)
+#define MTYP_CANGATEXL	90	// Extended logic module using and/or gates with more gates/memory (Duncan Greenwood)
 // 
 // At the time of writing the list of defined MERG module types is maintained by Pete Brownlow software@upsys.co.uk
 // Please liaise with Pete before adding new module types, 
@@ -609,8 +607,8 @@ extern "C" {
 // 
 // 
 #define CANID_CANCMD	0x72	// (114) Fixed CANID for CANCMD or CANCSB
-#define CANID_TRAINTASTIC	0x7A	// (122) Default CANID used by Traintastic. 
-#define CANID_MMC	0x7B	// (123) Default CANID used by MMC. 
+#define CANID_TRAINTASTIC	0x7A	// (122) Default CANID used by Traintastic. Can be changed in settings.
+#define CANID_MMC	0x7B	// (123) Default CANID used by MMC. Can be changed in settings.
 #define CANID_CANUSB	0x7C	// (124) Fixed CANID for CANUSB, although in current firmware it may just use the CANID from the sending software
 #define CANID_FCU	0x7D	// (125) Default CANID used by FCU. Can be changed in settings. Note some interface modules may substitute their own CANID.
 #define CANID_JMRI	0x7E	// (126) Default CANID used by JMRI. Can be changed in connection preferences. Note some interface modules may substitute their own CANID.

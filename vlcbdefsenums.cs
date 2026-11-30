@@ -36,55 +36,66 @@ namespace Merg.Vlcb
     /// </summary>
     public enum BusTypes
     {
-		/// <summary>
-		/// 
-		/// </summary>
 		PbCan = 1,
-		/// <summary>
-		/// 
-		/// </summary>
 		PbEth = 2,
-		/// <summary>
-		/// 
-		/// </summary>
 		PbMiwi = 3,
-		/// <summary>
-		/// 
-		/// </summary>
 		PbUsb = 4,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum CabSigAspect0
-	{
+    /// <summary>
+	/// class: VlcbCANID
+	/// CANIDs allocated as fixed values
+    /// </summary>
+    public enum CANID
+    {
 		/// <summary>
-		/// 
+		/// (114) Fixed CANID for CANCMD or CANCSB
 		/// </summary>
+		CanidCancmd = 0x72,
+		/// <summary>
+		/// (122) Default CANID used by Traintastic. Can be changed in settings.
+		/// </summary>
+		CanidTraintastic = 0x7A,
+		/// <summary>
+		/// (123) Default CANID used by MMC. Can be changed in settings.
+		/// </summary>
+		CanidMmc = 0x7B,
+		/// <summary>
+		/// (124) Fixed CANID for CANUSB, although in current firmware it may just use the CANID from the sending software
+		/// </summary>
+		CanidCanusb = 0x7C,
+		/// <summary>
+		/// (125) Default CANID used by FCU. Can be changed in settings. Note some interface modules may substitute their own CANID.
+		/// </summary>
+		CanidFcu = 0x7D,
+		/// <summary>
+		/// (126) Default CANID used by JMRI. Can be changed in connection preferences. Note some interface modules may substitute their own CANID.
+		/// </summary>
+		CanidJmri = 0x7E,
+		/// <summary>
+		/// (127) Default fixed CANID for CANEther (can be changed by modifying NV2). Note CANEther inserts its own CANID on all packets transmitted on CAN
+		/// </summary>
+		CanidCanether = 0x7F,
+    }
+
+    /// <summary>
+	/// class: VlcbCabSigAspect0
+	/// Sub opcodes for OPC_CABDAT
+    /// </summary>
+    public enum CabSigAspect0
+    {
 		CdatCabsig = 1,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum CabSigAspect1
-	{
-		/// <summary>
-		/// 
-		/// </summary>
+    /// <summary>
+	/// class: VlcbCabSigAspect1
+	/// Aspect codes for CDAT_CABSIG
+    /// </summary>
+    public enum CabSigAspect1
+    {
 		Danger = 0,
-		/// <summary>
-		/// 
-		/// </summary>
 		Caution = 1,
-		/// <summary>
-		/// 
-		/// </summary>
 		PrelimCaution = 2,
-		/// <summary>
-		/// 
-		/// </summary>
 		Proceed = 3,
 		/// <summary>
 		/// Set bit 2 for call-on - main aspect will usually be at danger
@@ -94,13 +105,14 @@ namespace Merg.Vlcb
 		/// Set bit 3 to 0 for upper nibble is feather lcoation, set 1 for upper nibble is theatre code
 		/// </summary>
 		Theatre = 8,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum CabSigAspect2
-	{
+    /// <summary>
+	/// class: VlcbCabSigAspect2
+	/// Aspect codes for CDAT_CABSIG
+    /// </summary>
+    public enum CabSigAspect2
+    {
 		/// <summary>
 		/// Set bit 0 to indicate lit
 		/// </summary>
@@ -109,39 +121,40 @@ namespace Merg.Vlcb
 		/// Set bit 1 for lunar indication
 		/// </summary>
 		Lunar = 1,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum CmdErrs
-	{
+    /// <summary>
+	/// class: VlcbCmdErrs
+	/// Error codes for OPC_CMDERR
+    /// </summary>
+    public enum CmdErrs
+    {
 		/// <summary>
-		/// 
+		/// Invalid command
 		/// </summary>
 		InvCmd = 1,
 		/// <summary>
-		/// 
+		/// Not in learn mode
 		/// </summary>
 		NotLrn = 2,
 		/// <summary>
-		/// 
+		/// Not in setup mode
 		/// </summary>
 		NotSetup = 3,
 		/// <summary>
-		/// 
+		/// Too many events
 		/// </summary>
 		TooManyEvents = 4,
 		/// <summary>
-		/// 
+		/// No EV
 		/// </summary>
 		NoEv = 5,
 		/// <summary>
-		/// 
+		/// Invalid EV index
 		/// </summary>
 		InvEvIdx = 6,
 		/// <summary>
-		/// 
+		/// Invalid event
 		/// </summary>
 		InvalidEvent = 7,
 		/// <summary>
@@ -149,71 +162,48 @@ namespace Merg.Vlcb
 		/// </summary>
 		InvEnIdx = 8,
 		/// <summary>
-		/// 
+		/// Invalid param index
 		/// </summary>
 		InvParamIdx = 9,
 		/// <summary>
-		/// 
+		/// Invalid NV index
 		/// </summary>
 		InvNvIdx = 10,
 		/// <summary>
-		/// 
+		/// Invalid EV value
 		/// </summary>
 		InvEvValue = 11,
 		/// <summary>
-		/// 
+		/// Invalid NV value
 		/// </summary>
 		InvNvValue = 12,
 		/// <summary>
 		/// Sent when module in learn mode sees NNLRN for different module (also exits learn mode) 
 		/// </summary>
 		LrnOther = 13,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum Errs
-	{
-		/// <summary>
-		/// 
-		/// </summary>
+    /// <summary>
+	/// class: VlcbErrs
+	/// Error codes for OPC_ERR
+    /// </summary>
+    public enum Errs
+    {
 		LocoStackFull = 1,
-		/// <summary>
-		/// 
-		/// </summary>
 		LocoAddrTaken = 2,
-		/// <summary>
-		/// 
-		/// </summary>
 		SessionNotPresent = 3,
-		/// <summary>
-		/// 
-		/// </summary>
 		ConsistEmpty = 4,
-		/// <summary>
-		/// 
-		/// </summary>
 		LocoNotFound = 5,
-		/// <summary>
-		/// 
-		/// </summary>
 		CmdRxBufOflow = 6,
-		/// <summary>
-		/// 
-		/// </summary>
 		InvalidRequest = 7,
-		/// <summary>
-		/// 
-		/// </summary>
 		SessionCancelled = 8,
-	}
+    }
 
-	/// <summary>
-	/// CBUS Manufacturer definitions
-	/// </summary>
-	public enum Manufacturer
-	{
+    /// <summary>
+	/// Manufacturer definitions
+    /// </summary>
+    public enum Manufacturer
+    {
 		/// <summary>
 		/// For new manufacturer development - who don't have a manufacturer id yet
 		/// </summary>
@@ -235,10 +225,6 @@ namespace Merg.Vlcb
 		/// </summary>
 		Spectrum = 80,
 		/// <summary>
-		/// range of MERG VLCB modules
-		/// </summary>
-		MergVlcb = 250,
-		/// <summary>
 		/// Konrad Orlowski
 		/// </summary>
 		Syspixie = 249,
@@ -246,13 +232,14 @@ namespace Merg.Vlcb
 		/// http://rmeuk.com  (Railway Modelling Experts Limited)
 		/// </summary>
 		Rme = 248,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum MergModuleTypes
-	{
+    /// <summary>
+	/// class: VlcbMergModuleTypes
+	/// MODULE TYPES
+    /// </summary>
+    public enum MergModuleTypes
+    {
 		/// <summary>
 		/// default for SLiM nodes
 		/// </summary>
@@ -337,9 +324,6 @@ namespace Merg.Vlcb
 		/// RFID input
 		/// </summary>
 		Canrfid = 20,
-		/// <summary>
-		/// 
-		/// </summary>
 		Cantc4 = 21,
 		/// <summary>
 		/// 16 inputs
@@ -602,9 +586,21 @@ namespace Merg.Vlcb
 		/// </summary>
 		Cansmarttd = 86,
 		/// <summary>
+		/// Addressable LEDs (Ian Hogg)
+		/// </summary>
+		Canargb = 87,
+		/// <summary>
 		/// CANCDU (universal) 
 		/// </summary>
-		CancduU = 87,
+		CancduU = 88,
+		/// <summary>
+		/// Extended logic module using and/or gates (Duncan Greenwood)
+		/// </summary>
+		Cangatex = 89,
+		/// <summary>
+		/// Extended logic module using and/or gates with more gates/memory (Duncan Greenwood)
+		/// </summary>
+		Cangatexl = 90,
 		/// <summary>
 		/// Software nodes
 		/// </summary>
@@ -621,152 +617,56 @@ namespace Merg.Vlcb
 		/// Module type for use by developers when developing something new
 		/// </summary>
 		Candev = 0xFC,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum MicrochipProcessors
-	{
-		/// <summary>
-		/// 
-		/// </summary>
+    /// <summary>
+	/// class: VlcbMicrochipProcessors
+	/// Microchip Processor type codes (identifies to FCU for bootload compatibility)
+    /// </summary>
+    public enum MicrochipProcessors
+    {
 		P18F2480 = 1,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F4480 = 2,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F2580 = 3,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F4580 = 4,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F2585 = 5,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F4585 = 6,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F2680 = 7,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F4680 = 8,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F2682 = 9,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F4682 = 10,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F2685 = 11,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F4685 = 12,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F25K80 = 13,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F45K80 = 14,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F26K80 = 15,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F46K80 = 16,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F65K80 = 17,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F66K80 = 18,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F25K83 = 19,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F26K83 = 20,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F27Q84 = 21,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F47Q84 = 22,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F27Q83 = 23,
-		/// <summary>
-		/// 
-		/// </summary>
 		P18F14K22 = 25,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX534F064 = 30,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX564F064 = 31,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX564F128 = 32,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX575F256 = 33,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX575F512 = 34,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX764F128 = 35,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX775F256 = 36,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX775F512 = 37,
-		/// <summary>
-		/// 
-		/// </summary>
 		P32MX795F512 = 38,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum OpCodes
-	{
+    /// <summary>
+	/// class: VlcbOpCodes
+	/// class: VlcbOpCodes
+	/// VLCB opcodes list
+    /// </summary>
+    public enum OpCodes
+    {
 		/// <summary>
 		/// General ack
 		/// </summary>
@@ -1004,6 +904,14 @@ namespace Merg.Vlcb
 		/// </summary>
 		Canid = 0x75,
 		/// <summary>
+		/// Set mode
+		/// </summary>
+		Mode = 0x76,
+		/// <summary>
+		/// Request service discovery
+		/// </summary>
+		Rqsd = 0x78,
+		/// <summary>
 		/// Extended opcode with 2 data bytes
 		/// </summary>
 		Extc2 = 0x7F,
@@ -1027,6 +935,14 @@ namespace Merg.Vlcb
 		/// Report CV
 		/// </summary>
 		Pcvs = 0x85,
+		/// <summary>
+		/// Request diagnostics
+		/// </summary>
+		Rdgn = 0x87,
+		/// <summary>
+		/// Set NV with Read
+		/// </summary>
+		Nvsetrd = 0x8E,
 		/// <summary>
 		/// on event
 		/// </summary>
@@ -1100,6 +1016,18 @@ namespace Merg.Vlcb
 		/// </summary>
 		Wcvs = 0xA2,
 		/// <summary>
+		/// Heartbeat
+		/// </summary>
+		Heartb = 0xAB,
+		/// <summary>
+		/// Service discovery response
+		/// </summary>
+		Sd = 0xAC,
+		/// <summary>
+		/// General response
+		/// </summary>
+		Grsp = 0xAF,
+		/// <summary>
 		/// On event with one data byte
 		/// </summary>
 		Acon1 = 0xB0,
@@ -1159,6 +1087,10 @@ namespace Merg.Vlcb
 		/// Cab data (cab signalling)
 		/// </summary>
 		Cabdat = 0xC2,
+		/// <summary>
+		/// Diagnostics
+		/// </summary>
+		Dgn = 0xC7,
 		/// <summary>
 		/// Fast clock
 		/// </summary>
@@ -1223,6 +1155,22 @@ namespace Merg.Vlcb
 		/// Command station status report
 		/// </summary>
 		Stat = 0xE3,
+		/// <summary>
+		/// Event Acknowledge
+		/// </summary>
+		Enack = 0xE6,
+		/// <summary>
+		/// Extended service discovery
+		/// </summary>
+		Esd = 0xE7,
+		/// <summary>
+		/// RFC0005 Long message packet
+		/// </summary>
+		Dtxc = 0xE9,
+		/// <summary>
+		/// VLCB Long message packet
+		/// </summary>
+		Lm = 0xEA,
 		/// <summary>
 		/// Node parameters response
 		/// </summary>
@@ -1295,17 +1243,14 @@ namespace Merg.Vlcb
 		/// Verify CV service mode - used for CV read hints
 		/// </summary>
 		Vcvs = 0xA4,
-		/// <summary>
-		/// CBUS long message packet
-		/// </summary>
-		Dtxc = 0xE9,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum ParamFlags
-	{
+    /// <summary>
+	/// class: VlcbParamFlags
+	/// Flags in PAR_FLAGS
+    /// </summary>
+    public enum ParamFlags
+    {
 		/// <summary>
 		/// Module doesn't support events
 		/// </summary>
@@ -1323,9 +1268,13 @@ namespace Merg.Vlcb
 		/// </summary>
 		Combi = 3,
 		/// <summary>
-		/// Module is in FLiM
+		/// Module is in FLiM (CBUS)
 		/// </summary>
 		Flim = 4,
+		/// <summary>
+		/// Module is in Normal mode (VLCB)
+		/// </summary>
+		Normal = 4,
 		/// <summary>
 		/// Module supports the FCU bootloader protocol
 		/// </summary>
@@ -1342,13 +1291,18 @@ namespace Merg.Vlcb
 		/// Module is VLCB compatible
 		/// </summary>
 		Vlcb = 64,
-	}
+		/// <summary>
+		/// Module supports Service Discovery (Deprecated in favour of PF_VLCB.)
+		/// </summary>
+		Sd = 64,
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum ParamOffsetsPic
-	{
+    /// <summary>
+	/// class: VlcbParamOffsetsPic
+	/// Offsets to other values stored at the top of the parameter block.
+    /// </summary>
+    public enum ParamOffsetsPic
+    {
 		/// <summary>
 		/// Number of parameters implemented
 		/// </summary>
@@ -1361,13 +1315,19 @@ namespace Merg.Vlcb
 		/// Checksum word at end of parameters
 		/// </summary>
 		Cksum = 0x1E,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum Params
-	{
+    /// <summary>
+	/// class: VlcbParams
+	/// class: VlcbParams
+	/// Parameter index numbers (readable by OPC_RQNPN, returned in OPC_PARAN)
+    /// </summary>
+    public enum Params
+    {
+		/// <summary>
+		/// Number of parameters
+		/// </summary>
+		Num = 0,
 		/// <summary>
 		/// Manufacturer id
 		/// </summary>
@@ -1424,32 +1384,25 @@ namespace Merg.Vlcb
 		/// Beta revision (numeric), or 0 if release
 		/// </summary>
 		Beta = 20,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum ProcessorManufacturers
-	{
-		/// <summary>
-		/// 
-		/// </summary>
+    /// <summary>
+	/// class: VlcbProcessorManufacturers
+	/// Processor manufacturer codes
+    /// </summary>
+    public enum ProcessorManufacturers
+    {
 		Microchip = 1,
-		/// <summary>
-		/// 
-		/// </summary>
 		Atmel = 2,
-		/// <summary>
-		/// 
-		/// </summary>
 		Arm = 3,
-	}
+    }
 
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum RocRailModuleTypes
-	{
+    /// <summary>
+	/// class: VlcbRocRailModuleTypes
+	/// Rocrail Module types
+    /// </summary>
+    public enum RocRailModuleTypes
+    {
 		/// <summary>
 		/// RS232 PC interface
 		/// </summary>
@@ -1482,238 +1435,8 @@ namespace Merg.Vlcb
 		/// CAN<->Ethernet interface
 		/// </summary>
 		Cangc1e = 11,
-	}
-
-	/// <summary>
-	/// 
-	/// </summary>
-	public enum SStats
-	{
-		PbEth = 2,
-		PbMiwi = 3,
-		PbUsb = 4,
     }
 
-    /// <summary>
-	/// class: VlcbCANID
-	/// CANIDs allocated as fixed values
-    /// </summary>
-    public enum CANID
-    {
-		/// (114) Fixed CANID for CANCMD or CANCSB
-		CanidCancmd = 0x72,
-		/// (122) Default CANID used by Traintastic. 
-		CanidTraintastic = 0x7A,
-		/// <summary>
-		/// (123) Default CANID used by MMC. 
-		/// </summary>
-		CanidMmc = 0x7B,
-		/// (124) Fixed CANID for CANUSB, although in current firmware it may just use the CANID from the sending software
-		CanidCanusb = 0x7C,
-		/// <summary>
-		/// (125) Default CANID used by FCU. Can be changed in settings. Note some interface modules may substitute their own CANID.
-		/// </summary>
-		CanidFcu = 0x7D,
-		/// (126) Default CANID used by JMRI. Can be changed in connection preferences. Note some interface modules may substitute their own CANID.
-		CanidJmri = 0x7E,
-		/// (127) Default fixed CANID for CANEther (can be changed by modifying NV2). Note CANEther inserts its own CANID on all packets transmitted on CAN
-		CanidCanether = 0x7F,
-    }
-
-    /// <summary>
-	/// class: VlcbCabSigAspect0
-	/// Sub opcodes for OPC_CABDAT
-    /// </summary>
-    public enum CabSigAspect0
-    {
-		CdatCabsig = 1,
-    }
-
-    /// <summary>
-	/// class: VlcbCabSigAspect1
-	/// Aspect codes for CDAT_CABSIG
-    /// </summary>
-    public enum CabSigAspect1
-    {
-		Danger = 0,
-		Caution = 1,
-		PrelimCaution = 2,
-    }
-    /// <summary>
-	/// class: VlcbCabSigAspect2
-	/// Aspect codes for CDAT_CABSIG
-    /// </summary>
-    public enum CabSigAspect2
-    {
-    }
-    /// <summary>
-	/// class: VlcbCmdErrs
-	/// Error codes for OPC_CMDERR
-    /// </summary>
-    public enum CmdErrs
-    {
-		/// Invalid command
-		/// Not in learn mode
-		/// Not in setup mode
-		/// Too many events
-		/// No EV
-		/// Invalid EV index
-		/// Invalid event
-		/// Invalid param index
-		/// Invalid NV index
-		/// Invalid EV value
-		/// Invalid NV value
-    }
-    /// <summary>
-	/// class: VlcbErrs
-	/// Error codes for OPC_ERR
-    /// </summary>
-    public enum Errs
-    {
-    }
-    /// <summary>
-	/// Manufacturer definitions
-    /// </summary>
-    public enum Manufacturer
-    {
-    }
-    /// <summary>
-	/// class: VlcbMergModuleTypes
-	/// MODULE TYPES
-    /// </summary>
-    public enum MergModuleTypes
-    {
-		/// Addressable LEDs (Ian Hogg)
-		/// </summary>
-		Canargb = 87,
-		/// <summary>
-		CancduU = 88,
-		/// <summary>
-		/// Logic module using boolean logic gates (Duncan Greenwood)
-		/// </summary>
-		Cangatex = 89,
-		/// <summary>
-		/// Extended version of CANGATEX (Duncan Greenwood)
-		/// </summary>
-		Cangatexl = 90,
-		/// <summary>
-		/// VLCB modules use the same manufacturer IDs as CBUS modules.
-		/// </summary>
-		Vlcb = 0xFC,
-    }
-    /// <summary>
-	/// class: VlcbMicrochipProcessors
-	/// Microchip Processor type codes (identifies to FCU for bootload compatibility)
-    /// </summary>
-    public enum MicrochipProcessors
-    {
-    }
-    /// <summary>
-	/// class: VlcbOpCodes
-	/// class: VlcbOpCodes
-	/// VLCB opcodes list
-    /// </summary>
-    public enum OpCodes
-    {
-		/// <summary>
-		/// Set mode
-		/// </summary>
-		Mode = 0x76,
-		/// <summary>
-		/// Request service discovery
-		/// </summary>
-		Rqsd = 0x78,
-		/// Request diagnostics
-		/// </summary>
-		Rdgn = 0x87,
-		/// <summary>
-		/// Set NV with Read
-		/// </summary>
-		Nvsetrd = 0x8E,
-		/// <summary>
-		/// Heartbeat
-		/// </summary>
-		Heartb = 0xAB,
-		/// <summary>
-		/// Service discovery response
-		/// </summary>
-		Sd = 0xAC,
-		/// <summary>
-		/// General response
-		/// </summary>
-		Grsp = 0xAF,
-		/// <summary>
-		/// Diagnostics
-		/// </summary>
-		Dgn = 0xC7,
-		/// <summary>
-		/// Event Acknowledge
-		/// </summary>
-		Enack = 0xE6,
-		/// <summary>
-		/// Extended service discovery
-		/// </summary>
-		Esd = 0xE7,
-		/// <summary>
-		/// RFC0005 Long message packet
-		/// </summary>
-		Dtxc = 0xE9,
-		/// <summary>
-		/// VLCB Long message packet
-		/// </summary>
-		Lm = 0xEA,
-		/// <summary>
-    }
-    /// <summary>
-	/// class: VlcbParamFlags
-	/// Flags in PAR_FLAGS
-    /// </summary>
-    public enum ParamFlags
-    {
-		/// Module is in FLiM (CBUS)
-		/// <summary>
-		/// Module is in Normal mode (VLCB)
-		/// </summary>
-		Normal = 4,
-		/// <summary>
-		/// Module supports Service Discovery (Deprecated in favour of PF_VLCB.)
-		/// </summary>
-		Sd = 64,
-    }
-
-    /// <summary>
-	/// class: VlcbParamOffsetsPic
-	/// Offsets to other values stored at the top of the parameter block.
-    /// </summary>
-    public enum ParamOffsetsPic
-    {
-    }
-    /// <summary>
-	/// class: VlcbParams
-	/// class: VlcbParams
-	/// Parameter index numbers (readable by OPC_RQNPN, returned in OPC_PARAN)
-    /// </summary>
-    public enum Params
-    {
-		/// <summary>
-		/// Number of parameters
-		/// </summary>
-		Num = 0,
-    }
-    /// <summary>
-	/// class: VlcbProcessorManufacturers
-	/// Processor manufacturer codes
-    /// </summary>
-    public enum ProcessorManufacturers
-    {
-    }
-    /// <summary>
-	/// class: VlcbRocRailModuleTypes
-	/// Rocrail Module types
-    /// </summary>
-    public enum RocRailModuleTypes
-    {
-    }
     /// <summary>
 	/// class: VlcbSStats
 	/// Status codes for OPC_SSTAT
@@ -1794,7 +1517,6 @@ namespace Merg.Vlcb
     /// </summary>
     public enum StmodModes
     {
-	{
 		SpdMask = 3,
 		Spd128 = 0,
 		Spd14 = 1,
